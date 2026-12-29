@@ -67,6 +67,56 @@ internal object IntegrationsIndex {
             revealVia = sponsorBlock.key,
             destination = page,
         )
+    val vot =
+        SettingEntry(
+            key = "integrations.vot",
+            title = R.string.vot_settings_title,
+            summary = R.string.vot_settings_summary,
+            keywords = R.string.settings_keywords_vot,
+            destination = page,
+        )
+    val votAutoTranslate =
+        SettingEntry(
+            key = "integrations.vot.auto_translate",
+            title = R.string.vot_auto_translate_title,
+            summary = R.string.vot_auto_translate_summary,
+            section = R.string.vot_settings_title,
+            revealVia = vot.key,
+            destination = page,
+        )
+    val votTargetLang =
+        SettingEntry(
+            key = "integrations.vot.target_lang",
+            title = R.string.vot_target_lang_title,
+            section = R.string.vot_settings_title,
+            revealVia = vot.key,
+            destination = page,
+        )
+    val votVolume =
+        SettingEntry(
+            key = "integrations.vot.volume",
+            title = R.string.vot_volume_title,
+            section = R.string.vot_settings_title,
+            revealVia = vot.key,
+            destination = page,
+        )
+    val votOriginalVolume =
+        SettingEntry(
+            key = "integrations.vot.original_volume",
+            title = R.string.vot_original_volume_title,
+            section = R.string.vot_settings_title,
+            revealVia = vot.key,
+            destination = page,
+        )
+    val votUseWorker =
+        SettingEntry(
+            key = "integrations.vot.use_worker",
+            title = R.string.vot_use_worker_title,
+            summary = R.string.vot_use_worker_summary,
+            section = R.string.vot_settings_title,
+            revealVia = vot.key,
+            destination = page,
+        )
     val deArrow =
         SettingEntry(
             key = "integrations.dearrow",
@@ -223,6 +273,12 @@ internal object IntegrationsIndex {
             skipButtonStyle,
             contribute,
             userId,
+            vot,
+            votAutoTranslate,
+            votTargetLang,
+            votVolume,
+            votOriginalVolume,
+            votUseWorker,
             deArrow,
             deArrowRandomFrame,
             deArrowThumbnailsOnly,

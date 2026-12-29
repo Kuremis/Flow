@@ -317,6 +317,14 @@ class PlayerPreferences(
         val DEARROW_RANDOM_FRAME = booleanPreferencesKey("dearrow_random_frame")
         val DEARROW_THUMBNAILS_ONLY = booleanPreferencesKey("dearrow_thumbnails_only")
 
+        // Voice-Over Translation (VOT)
+        val VOT_ENABLED = booleanPreferencesKey("vot_enabled")
+        val VOT_AUTO_TRANSLATE = booleanPreferencesKey("vot_auto_translate")
+        val VOT_TARGET_LANG = stringPreferencesKey("vot_target_lang")
+        val VOT_VOLUME = intPreferencesKey("vot_volume")
+        val VOT_ORIGINAL_VOLUME = intPreferencesKey("vot_original_volume")
+        val VOT_USE_WORKER = booleanPreferencesKey("vot_use_worker")
+
         // AI channel list
         val AI_LIST_BLOCK_ENABLED = booleanPreferencesKey("ai_list_block_enabled")
         val AI_LIST_WARN_ENABLED = booleanPreferencesKey("ai_list_warn_enabled")
@@ -2892,6 +2900,67 @@ class PlayerPreferences(
     suspend fun setDeArrowThumbnailsOnly(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.DEARROW_THUMBNAILS_ONLY] = enabled
+        }
+    }
+
+    // Voice-Over Translation (VOT)
+    val votEnabled: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_ENABLED] ?: false }
+
+    suspend fun setVotEnabled(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_ENABLED] = enabled
+        }
+    }
+
+    val votAutoTranslate: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_AUTO_TRANSLATE] ?: false }
+
+    suspend fun setVotAutoTranslate(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_AUTO_TRANSLATE] = enabled
+        }
+    }
+
+    val votTargetLang: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_TARGET_LANG] ?: "ru" }
+
+    suspend fun setVotTargetLang(lang: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_TARGET_LANG] = lang
+        }
+    }
+
+    val votVolume: Flow<Int> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_VOLUME] ?: 100 }
+
+    suspend fun setVotVolume(volume: Int) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_VOLUME] = volume.coerceIn(0, 100)
+        }
+    }
+
+    val votOriginalVolume: Flow<Int> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_ORIGINAL_VOLUME] ?: 15 }
+
+    suspend fun setVotOriginalVolume(volume: Int) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_ORIGINAL_VOLUME] = volume.coerceIn(0, 100)
+        }
+    }
+
+    val votUseWorker: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VOT_USE_WORKER] ?: false }
+
+    suspend fun setVotUseWorker(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VOT_USE_WORKER] = enabled
         }
     }
 

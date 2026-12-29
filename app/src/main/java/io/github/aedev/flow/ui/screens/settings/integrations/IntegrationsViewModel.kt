@@ -44,6 +44,12 @@ class IntegrationsViewModel
         val skipNotice = preferences.sbSkipNoticeEnabled.asState(true)
         val startOff = preferences.sbStartOff.asState(false)
         val skipButtonStyle = preferences.sbSkipButtonStyle.asState(SponsorBlockSkipButtonStyle.FULL)
+        val votEnabled = preferences.votEnabled.asState(false)
+        val votAutoTranslate = preferences.votAutoTranslate.asState(false)
+        val votTargetLang = preferences.votTargetLang.asState("ru")
+        val votVolume = preferences.votVolume.asState(100)
+        val votOriginalVolume = preferences.votOriginalVolume.asState(15)
+        val votUseWorker = preferences.votUseWorker.asState(false)
         val deArrow = preferences.deArrowEnabled.asState(false)
         val deArrowBadge = preferences.deArrowBadgeEnabled.asState(false)
         val deArrowRandomFrame = preferences.deArrowRandomFrame.asState(true)
@@ -102,6 +108,18 @@ class IntegrationsViewModel
         fun setStartOff(value: Boolean) = write { preferences.setSbStartOff(value) }
 
         fun setSkipButtonStyle(style: SponsorBlockSkipButtonStyle) = write { preferences.setSbSkipButtonStyle(style) }
+
+        fun setVotEnabled(value: Boolean) = write { preferences.setVotEnabled(value) }
+
+        fun setVotAutoTranslate(value: Boolean) = write { preferences.setVotAutoTranslate(value) }
+
+        fun setVotTargetLang(lang: String) = write { preferences.setVotTargetLang(lang) }
+
+        fun setVotVolume(volume: Int) = write { preferences.setVotVolume(volume) }
+
+        fun setVotOriginalVolume(volume: Int) = write { preferences.setVotOriginalVolume(volume) }
+
+        fun setVotUseWorker(value: Boolean) = write { preferences.setVotUseWorker(value) }
 
         /** A blank id asks for a fresh one rather than clearing the identity. */
         fun setUserId(input: String) =

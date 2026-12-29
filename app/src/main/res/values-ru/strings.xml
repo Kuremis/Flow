@@ -4524,4 +4524,14 @@
     <string name="player_settings_open_fullscreen">Открывать видео в полноэкранном режиме</string>
     <string name="player_settings_open_fullscreen_subtitle">Видео, которое вы открываете, запускается в полноэкранном режиме</string>
     <string name="subscriptions_sort_most_watched">Наиболее просматриваемые</string>
+    <string name="vot_settings_title">Voice-Over Translation (VOT)</string>
+    <string name="vot_settings_summary">Нативный голосовой перевод видео от Яндекса прямо в плеере</string>
+    <string name="settings_keywords_vot">vot voice over translation yandex dubbing озвучка перевод</string>
+    <string name="vot_auto_translate_title">Автоперевод видео</string>
+    <string name="vot_auto_translate_summary">Запрашивать озвучку автоматически при открытии видео</string>
+    <string name="vot_target_lang_title">Язык перевода</string>
+    <string name="vot_volume_title">Громкость озвучки</string>
+    <string name="vot_original_volume_title">Громкость оригинала</string>
+    <string name="vot_use_worker_title">Использовать прокси-воркер</string>
+    <string name="vot_use_worker_summary">Отправлять запросы через vot-worker.toil.cc для обхода гео-блокировок</string>
 </resources>

@@ -43,6 +43,10 @@ internal fun IntegrationsScreen(
     val userId by viewModel.userId.collectAsStateWithLifecycle()
     val segments by viewModel.segments.collectAsStateWithLifecycle()
     val skipButtonStyle by viewModel.skipButtonStyle.collectAsStateWithLifecycle()
+    val votEnabled by viewModel.votEnabled.collectAsStateWithLifecycle()
+    val votTargetLang by viewModel.votTargetLang.collectAsStateWithLifecycle()
+    val votVolume by viewModel.votVolume.collectAsStateWithLifecycle()
+    val votOriginalVolume by viewModel.votOriginalVolume.collectAsStateWithLifecycle()
     val deArrow by viewModel.deArrow.collectAsStateWithLifecycle()
     val deArrowRandomFrame by viewModel.deArrowRandomFrame.collectAsStateWithLifecycle()
     val deArrowThumbnailsOnly by viewModel.deArrowThumbnailsOnly.collectAsStateWithLifecycle()
@@ -65,6 +69,9 @@ internal fun IntegrationsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     var dialog by rememberSaveable { mutableStateOf<IntegrationsDialog?>(null) }
     var colourCategory by rememberSaveable { mutableStateOf<String?>(null) }
+    var votLangDialogOpen by rememberSaveable { mutableStateOf(false) }
+    var votVoiceVolumeOpen by rememberSaveable { mutableStateOf(false) }
+    var votOriginalVolumeOpen by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {
         viewModel.discordFailures.collect { snackbarHostState.showSnackbar(it) }
@@ -86,6 +93,16 @@ internal fun IntegrationsScreen(
             onPickSkipButtonStyle = { dialog = IntegrationsDialog.SKIP_BUTTON_STYLE },
             onEditUserId = { dialog = IntegrationsDialog.USER_ID },
             onPickColour = { colourCategory = it },
+        )
+        votSection(
+            viewModel = viewModel,
+            enabled = votEnabled,
+            targetLang = votTargetLang,
+            voiceVolume = votVolume,
+            originalVolume = votOriginalVolume,
+            onPickTargetLang = { votLangDialogOpen = true },
+            onPickVoiceVolume = { votVoiceVolumeOpen = true },
+            onPickOriginalVolume = { votOriginalVolumeOpen = true },
         )
         group(key = "integrations.scrobbling.group", header = R.string.scrobbling_title) {
             nav(
@@ -155,6 +172,31 @@ internal fun IntegrationsScreen(
             current = segments[category]?.colorArgb,
             onSelect = { viewModel.setSegmentColor(category, it) },
             onDismiss = { colourCategory = null },
+        )
+    }
+    if (votLangDialogOpen) {
+        VotTargetLangDialog(
+            current = votTargetLang,
+            onSelect = viewModel::setVotTargetLang,
+            onDismiss = { votLangDialogOpen = false },
+        )
+    }
+    if (votVoiceVolumeOpen) {
+        VotPercentDialog(
+            title = stringResource(R.string.vot_volume_title),
+            current = votVolume,
+            options = listOf(50, 75, 100),
+            onSelect = viewModel::setVotVolume,
+            onDismiss = { votVoiceVolumeOpen = false },
+        )
+    }
+    if (votOriginalVolumeOpen) {
+        VotPercentDialog(
+            title = stringResource(R.string.vot_original_volume_title),
+            current = votOriginalVolume,
+            options = listOf(0, 10, 15, 25, 40, 60),
+            onSelect = viewModel::setVotOriginalVolume,
+            onDismiss = { votOriginalVolumeOpen = false },
         )
     }
 }

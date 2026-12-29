@@ -5833,4 +5833,14 @@
     <string name="search_instead_for">Search instead for %1$s</string>
     <string name="search_did_you_mean">Did you mean %1$s</string>
     <string name="search_age_check_music_results">YouTube asks to sign in for this search. Showing results from YouTube Music.</string>
+    <string name="vot_settings_title">Voice-Over Translation (VOT)</string>
+    <string name="vot_settings_summary">Native Yandex voice-over translation integrated directly into the player</string>
+    <string name="settings_keywords_vot">vot voice over translation yandex dubbing озвучка перевод</string>
+    <string name="vot_auto_translate_title">Auto-translate videos</string>
+    <string name="vot_auto_translate_summary">Request voice-over translation automatically when opening a video</string>
+    <string name="vot_target_lang_title">Target language</string>
+    <string name="vot_volume_title">Voice-over volume</string>
+    <string name="vot_original_volume_title">Original audio volume</string>
+    <string name="vot_use_worker_title">Use worker proxy</string>
+    <string name="vot_use_worker_summary">Route requests via vot-worker.toil.cc to bypass geo restrictions</string>
 </resources>
