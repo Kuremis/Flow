@@ -7,16 +7,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import org.json.JSONArray
-import org.json.JSONObject
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+
+@Serializable
+private data class VotWorkerEnvelope(
+    val headers: Map<String, String>,
+    val body: List<Int>,
+)
 
 sealed interface VotTranslationResult {
     data class Ready(
@@ -190,16 +197,17 @@ class VotRepository
             try {
                 val request =
                     if (useWorker) {
-                        val headerObj = JSONObject()
-                        headerObj.put("User-Agent", VotConfig.USER_AGENT)
-                        extraHeaders.forEach { (k, v) -> headerObj.put(k, v) }
-                        val bodyArr = JSONArray()
-                        for (b in body) bodyArr.put(b.toInt() and 0xFF)
+                        val allHeaders = buildMap {
+                            put("User-Agent", VotConfig.USER_AGENT)
+                            putAll(extraHeaders)
+                        }
                         val envelope =
-                            JSONObject()
-                                .put("headers", headerObj)
-                                .put("body", bodyArr)
-                                .toString()
+                            Json.encodeToString(
+                                VotWorkerEnvelope(
+                                    headers = allHeaders,
+                                    body = body.map { it.toInt() and 0xFF },
+                                ),
+                            )
                         Request
                             .Builder()
                             .url("https://${VotConfig.HOST_WORKER}$path")
