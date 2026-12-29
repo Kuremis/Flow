@@ -19,8 +19,7 @@ internal object VotSecure {
         val timestampSeconds: Long,
         val uuid: String,
     ) {
-        fun isValid(nowSeconds: Long): Boolean =
-            secretKey.isNotEmpty() && timestampSeconds + expiresSeconds.toLong() > nowSeconds
+        fun isValid(nowSeconds: Long): Boolean = secretKey.isNotEmpty() && timestampSeconds + expiresSeconds.toLong() > nowSeconds
     }
 
     /** Returns lowercase hex HMAC-SHA256 of [body] using the public VOT HMAC key. */

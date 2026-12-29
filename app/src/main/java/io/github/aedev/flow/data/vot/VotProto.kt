@@ -191,7 +191,12 @@ internal object VotProto {
         value: Double,
     ) {
         writeTag(fieldNum, WIRE_FIXED64)
-        val buf = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(value).array()
+        val buf =
+            ByteBuffer
+                .allocate(8)
+                .order(ByteOrder.LITTLE_ENDIAN)
+                .putDouble(value)
+                .array()
         write(buf)
     }
 
@@ -231,14 +236,26 @@ internal object VotProto {
 
         fun skip(wireType: Int) {
             when (wireType) {
-                WIRE_VARINT -> readVarint()
-                WIRE_FIXED64 -> pos += 8
+                WIRE_VARINT -> {
+                    readVarint()
+                }
+
+                WIRE_FIXED64 -> {
+                    pos += 8
+                }
+
                 WIRE_BYTES -> {
                     val len = readVarint().toInt()
                     pos += len
                 }
-                WIRE_FIXED32 -> pos += 4
-                else -> error("Unsupported protobuf wire type: $wireType")
+
+                WIRE_FIXED32 -> {
+                    pos += 4
+                }
+
+                else -> {
+                    error("Unsupported protobuf wire type: $wireType")
+                }
             }
         }
     }

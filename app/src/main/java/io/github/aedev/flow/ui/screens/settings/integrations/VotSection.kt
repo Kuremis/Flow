@@ -54,8 +54,7 @@ internal fun SettingsListScope.votSection(
     }
 }
 
-internal fun votLanguageLabel(code: String): String =
-    VotConfig.SUPPORTED_TARGET_LANGS.firstOrNull { it.first == code }?.second ?: code
+internal fun votLanguageLabel(code: String): String = VotConfig.SUPPORTED_TARGET_LANGS.firstOrNull { it.first == code }?.second ?: code
 
 @Composable
 internal fun VotTargetLangDialog(

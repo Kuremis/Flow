@@ -90,12 +90,17 @@ class VotRepository
                     when (step) {
                         is VotTranslationResult.Ready,
                         is VotTranslationResult.Failed,
-                        -> return@withContext step
+                        -> {
+                            return@withContext step
+                        }
+
                         is VotTranslationResult.Pending -> {
                             onProgress?.invoke(step.remainingSeconds, step.message)
                             val waitSec =
                                 if (attempt == 1 && step.remainingSeconds > 0) {
-                                    step.remainingSeconds.toLong().coerceIn(VotConfig.MIN_WAIT_SECONDS, VotConfig.MAX_FIRST_WAIT_SECONDS)
+                                    step.remainingSeconds
+                                        .toLong()
+                                        .coerceIn(VotConfig.MIN_WAIT_SECONDS, VotConfig.MAX_FIRST_WAIT_SECONDS)
                                 } else {
                                     VotConfig.POLL_INTERVAL_SECONDS
                                 }
@@ -197,10 +202,11 @@ class VotRepository
             try {
                 val request =
                     if (useWorker) {
-                        val allHeaders = buildMap {
-                            put("User-Agent", VotConfig.USER_AGENT)
-                            putAll(extraHeaders)
-                        }
+                        val allHeaders =
+                            buildMap {
+                                put("User-Agent", VotConfig.USER_AGENT)
+                                putAll(extraHeaders)
+                            }
                         val envelope =
                             Json.encodeToString(
                                 VotWorkerEnvelope(
